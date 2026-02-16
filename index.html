@@ -3,7 +3,13 @@
 <html lang="he" dir="rtl" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#0d021a" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="https://img.icons8.com/fluency/192/000000/shield.png" />
+    
     <title>CampGuard</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -33,6 +39,7 @@
         color: white;
         font-family: 'Inter', sans-serif;
         -webkit-tap-highlight-color: transparent;
+        overscroll-behavior-y: contain;
       }
       .no-scrollbar::-webkit-scrollbar { display: none; }
       .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -51,6 +58,11 @@
         main { max-width: none !important; margin: 0 !important; width: 100% !important; }
         .bg-primary { background-color: #660fbd !important; -webkit-print-color-adjust: exact; }
       }
+      
+      /* Mobile optimization */
+      input, textarea, button {
+        font-size: 16px !important; /* Prevent iOS zoom on focus */
+      }
     </style>
   <script type="importmap">
 {
@@ -65,6 +77,13 @@
 </head>
   <body>
     <div id="root"></div>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW registration failed', err));
+        });
+      }
+    </script>
   <script type="module" src="/index.tsx"></script>
 </body>
 </html>
